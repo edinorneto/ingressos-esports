@@ -2,11 +2,8 @@ package br.com.ingressos.dominio;
 
 public abstract class Ingresso {
     private final String codigo;
-
     private final String nomeEvento;
-
     private final String setor;
-
     private final double precoBase;
 
     public Ingresso(String codigo, String nomeEvento, String setor, double precoBase) {
@@ -49,6 +46,4 @@ public abstract class Ingresso {
     public String descricao() {
         return "[" + codigo + "] " + nomeEvento + " - " + setor + " - R$ " + calcularPreco();
     }
-
 }
-

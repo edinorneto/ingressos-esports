@@ -11,6 +11,9 @@ public class Assento {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("Código do assento é obrigatório.");
         }
+        if (!codigo.matches("[A-Z][1-9][0-9]*")) {
+            throw new IllegalArgumentException("Código do assento deve ser uma letra maiúscula seguida de um número, como A1.");
+        }
         if (setor == null || setor.isBlank()) {
             throw new IllegalArgumentException("Setor do assento é obrigatório.");
         }
@@ -29,6 +32,14 @@ public class Assento {
 
     public String getCodigo() {
         return codigo;
+    }
+
+    public char getFileira() {
+        return codigo.charAt(0);
+    }
+
+    public int getNumero() {
+        return Integer.parseInt(codigo.substring(1));
     }
 
     public void reservar() {

@@ -12,6 +12,10 @@ public class IngressoMeia extends Ingresso {
         this.documento = documento;
     }
 
+    public String getDocumento() {
+        return documento;
+    }
+
     @Override
     public double calcularPreco() {
         double preco = getPrecoBase();

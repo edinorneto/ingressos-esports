@@ -28,5 +28,4 @@ public class IngressoVip extends Ingresso {
     public String descricao() {
         return super.descricao() + " | Benefício: " + beneficio;
     }
-
 }

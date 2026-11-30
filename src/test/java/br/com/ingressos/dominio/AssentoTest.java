@@ -26,6 +26,15 @@ class AssentoTest {
     }
 
     @Test
+    void criarAssentoComCodigoForaDoFormatoLancaErro() {
+        assertThrows(IllegalArgumentException.class, () -> new Assento("10", "Pista"));
+        assertThrows(IllegalArgumentException.class, () -> new Assento("AA1", "Pista"));
+        assertThrows(IllegalArgumentException.class, () -> new Assento("A", "Pista"));
+        assertThrows(IllegalArgumentException.class, () -> new Assento("a1", "Pista"));
+        assertThrows(IllegalArgumentException.class, () -> new Assento("A01", "Pista"));
+    }
+
+    @Test
     void reservarAssentoDisponivelMudaParaReservado() {
         assento.reservar();
         assertEquals(StatusAssento.RESERVADO, assento.getStatus());
