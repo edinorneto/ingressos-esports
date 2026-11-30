@@ -1,13 +1,13 @@
 package br.com.ingressos.dominio;
 
 public abstract class Ingresso {
-    private String codigo;
+    private final String codigo;
 
-    private String nomeEvento;
+    private final String nomeEvento;
 
-    private String setor;
+    private final String setor;
 
-    private double precoBase;
+    private final double precoBase;
 
     public Ingresso(String codigo, String nomeEvento, String setor, double precoBase) {
         if (codigo == null || codigo.isBlank()) {

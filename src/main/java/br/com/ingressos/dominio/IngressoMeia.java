@@ -2,7 +2,7 @@ package br.com.ingressos.dominio;
 
 public class IngressoMeia extends Ingresso {
 
-    private String documento;
+    private final String documento;
 
     public IngressoMeia(String codigo, String nomeEvento, String setor, double precoBase, String documento) {
         super(codigo, nomeEvento, setor, precoBase);

@@ -4,8 +4,8 @@ import java.util.Objects;
 
 public class Assento {
     private StatusAssento status;
-    private String codigo;
-    private String setor;
+    private final String codigo;
+    private final String setor;
 
     public Assento(String codigo, String setor) {
         if (codigo == null || codigo.isBlank()) {
