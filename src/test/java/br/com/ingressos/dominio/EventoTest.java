@@ -44,6 +44,6 @@ class EventoTest {
         Evento finalCblol = new Evento("Final CBLOL");
         finalCblol.adicionarSetor(new Setor("Pista"));
 
-        // buraco 3: garantir que buscarSetor("Camarote") lança SetorNaoEncontradoException
+        assertThrows(SetorNaoEncontradoException.class, () -> finalCblol.buscarSetor("Camarote"));
     }
 }
