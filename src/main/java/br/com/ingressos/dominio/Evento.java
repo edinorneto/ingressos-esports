@@ -29,6 +29,10 @@ public class Evento {
     }
 
     public Setor buscarSetor(String nomeDoSetor) {
-        return setores.get(nomeDoSetor);
+        Setor setor = setores.get(nomeDoSetor);
+        if (setor == null) {
+            throw new SetorNaoEncontradoException(nomeDoSetor, getNome());
+        }
+        return setor;
     }
 }
