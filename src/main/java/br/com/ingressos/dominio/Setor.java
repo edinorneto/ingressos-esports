@@ -38,4 +38,10 @@ public class Setor {
                 .thenComparing(Assento::getNumero));
         return ordenados;
     }
+
+    public List<Assento> assentosDisponiveis() {
+        return assentosOrdenados().stream()
+                .filter(assento -> assento.getStatus() == StatusAssento.DISPONIVEL)
+                .toList();
+    }
 }

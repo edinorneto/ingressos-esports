@@ -60,4 +60,21 @@ class SetorTest {
         assertEquals("A2", ordenados.get(1).getCodigo());
         assertEquals("A10", ordenados.get(2).getCodigo());
     }
+
+    @Test
+    void assentosDisponiveisNaoIncluiOReservado() {
+        Setor pista = new Setor("Pista");
+        Assento a1 = new Assento("A1", "Pista");
+        Assento a2 = new Assento("A2", "Pista");
+        Assento a3 = new Assento("A3", "Pista");
+        pista.adicionarAssento(a1);
+        pista.adicionarAssento(a2);
+        pista.adicionarAssento(a3);
+        a2.reservar();
+
+        List<Assento> disponiveis = pista.assentosDisponiveis();
+
+        assertEquals(2, disponiveis.size());
+        assertFalse(disponiveis.contains(a2));
+    }
 }
