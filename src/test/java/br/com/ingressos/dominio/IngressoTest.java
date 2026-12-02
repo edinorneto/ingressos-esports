@@ -2,6 +2,10 @@ package br.com.ingressos.dominio;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class IngressoTest {
@@ -58,4 +62,18 @@ class IngressoTest {
         assertEquals(450.0, ingresso.calcularPreco());
     }
 
+    @Test
+    void ingressosOrdenadosDoMaisBaratoParaOMaisCaroComDesempatePorCodigo() {
+        List<Ingresso> ingressos = new ArrayList<>(List.of(
+                new IngressoVip("C03", "Final CBLOL", "Camarote", 300.0, 150.0, "Open Bar"),  // 450
+                new IngressoInteira("C02", "Final CBLOL", "Pista", 150.0),                     // 150
+                new IngressoMeia("C01", "Final CBLOL", "Pista", 300.0, "RG 1234567")));        // 150
+
+        ingressos.sort(Comparator.comparingDouble(Ingresso::calcularPreco)
+                .thenComparing(Ingresso::getCodigo));
+
+        assertEquals("C01", ingressos.get(0).getCodigo());
+        assertEquals("C02", ingressos.get(1).getCodigo());
+        assertEquals("C03", ingressos.get(2).getCodigo());
+    }
 }
