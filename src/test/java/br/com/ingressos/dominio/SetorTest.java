@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -124,5 +125,24 @@ class SetorTest {
         List<Assento> disponiveis = pista.assentosDisponiveis();
 
         assertEquals(List.of(a1, a3, b1), disponiveis);
+    }
+
+    @Test
+    void contagemPorStatusContaUmDeCada() {
+        Assento a1 = new Assento("A1", "Pista");
+        Assento a2 = new Assento("A2", "Pista");
+        Assento a3 = new Assento("A3", "Pista");
+        pista.adicionarAssento(a1);
+        pista.adicionarAssento(a2);
+        pista.adicionarAssento(a3);
+        a2.reservar();
+        a3.reservar();
+        a3.vender();
+
+        Map<StatusAssento, Long> contagem = pista.contagemPorStatus();
+
+        assertEquals(1L, contagem.get(StatusAssento.DISPONIVEL));
+        assertEquals(1L, contagem.get(StatusAssento.RESERVADO));
+        assertEquals(1L, contagem.get(StatusAssento.VENDIDO));
     }
 }
