@@ -16,9 +16,9 @@
 - [x] Tipos de ingresso: inteira, meia e VIP
 - [x] Estados do assento: disponível, reservado, vendido
 - [x] Eventos, setores e assentos
-- [ ] Reserva de assento, sem venda duplicada
+- [x] Reserva de assento, sem venda duplicada
 - [ ] Cota de meia-entrada
-- [ ] Testes das regras de reserva e venda
+- [x] Testes das regras de reserva e venda
 
 ### 2. Persistência
 - [ ] PostgreSQL com Docker Compose
