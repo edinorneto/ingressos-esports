@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.DoubleStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -75,5 +76,19 @@ class IngressoTest {
         assertEquals("C01", ingressos.get(0).getCodigo());
         assertEquals("C02", ingressos.get(1).getCodigo());
         assertEquals("C03", ingressos.get(2).getCodigo());
+    }
+
+    @Test
+    void totalDoCarrinhoSomaOPrecoFinalDeCadaIngresso() {
+        List<Ingresso> carrinho = List.of(
+                new IngressoInteira("C01", "Final CBLOL", "Pista", 300.0),
+                new IngressoMeia("C02", "Final CBLOL", "Pista", 300.0, "Estudante"),
+                new IngressoVip("C03", "Final CBLOL", "Camarote", 200.0, 75.0, "Meet & greet"));
+
+        double total = carrinho.stream()
+                .mapToDouble(Ingresso::calcularPreco)
+                .sum();
+
+        assertEquals(725.0, total);
     }
 }

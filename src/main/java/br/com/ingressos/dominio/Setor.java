@@ -1,10 +1,7 @@
 package br.com.ingressos.dominio;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class Setor {
     private final String nome;
@@ -37,5 +34,21 @@ public class Setor {
         ordenados.sort(Comparator.comparing(Assento::getFileira)
                 .thenComparing(Assento::getNumero));
         return ordenados;
+    }
+
+    public List<Assento> assentosDisponiveis() {
+        return assentosOrdenados().stream()
+                .filter(assento -> assento.getStatus() == StatusAssento.DISPONIVEL)
+                .toList();
+    }
+
+    public Map<StatusAssento, Long> contagemPorStatus() {
+        Map<StatusAssento, Long> contagem = new HashMap<>(
+                assentos.stream()
+                        .collect(Collectors.groupingBy(Assento::getStatus, Collectors.counting())));
+        for (StatusAssento status : StatusAssento.values()) {
+            contagem.putIfAbsent(status, 0L);
+        }
+        return Map.copyOf(contagem);
     }
 }

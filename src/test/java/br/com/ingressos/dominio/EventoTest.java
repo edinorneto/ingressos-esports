@@ -46,4 +46,23 @@ class EventoTest {
 
         assertThrows(SetorNaoEncontradoException.class, () -> finalCblol.buscarSetor("Camarote"));
     }
+
+    @Test
+    void totalAssentosDisponiveisSomaTodosOsSetores() {
+        Evento evento = new Evento("Final do CBLOL");
+        Setor pista = new Setor("Pista");
+        Setor camarote = new Setor("Camarote");
+        pista.adicionarAssento(new Assento("A1", "Pista"));
+        pista.adicionarAssento(new Assento("A2", "Pista"));
+        Assento c1 = new Assento("A1", "Camarote");
+        camarote.adicionarAssento(c1);
+        camarote.adicionarAssento(new Assento("A2", "Camarote"));
+        c1.reservar();
+        evento.adicionarSetor(pista);
+        evento.adicionarSetor(camarote);
+
+        int total = evento.totalAssentosDisponiveis();
+
+        assertEquals(3, total);
+    }
 }
