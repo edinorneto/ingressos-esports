@@ -91,4 +91,17 @@ class IngressoTest {
 
         assertEquals(725.0, total);
     }
+
+    @Test
+    void vipSomaTaxaAoPrecoBaseSemPerderCentavo() {
+        // prepara
+        Ingresso vip = new IngressoVip("C12", "CBLOL - Final", "Camarote",
+                250.10, 150.20, "Lounge exclusivo");
+
+        // executa
+        double preco = vip.calcularPreco();
+
+        // verifica
+        assertEquals(400.30, preco);
+    }
 }
