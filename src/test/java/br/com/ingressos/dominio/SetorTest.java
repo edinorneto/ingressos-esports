@@ -145,4 +145,11 @@ class SetorTest {
         assertEquals(1L, contagem.get(StatusAssento.RESERVADO));
         assertEquals(1L, contagem.get(StatusAssento.VENDIDO));
     }
+
+    @Test
+    void contagemPorStatusNaoPodeSerAlterada() {
+        Map<StatusAssento, Long> contagem = pista.contagemPorStatus();
+
+        assertThrows(UnsupportedOperationException.class, () -> contagem.put(StatusAssento.VENDIDO, 999L));
+    }
 }

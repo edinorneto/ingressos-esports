@@ -49,6 +49,6 @@ public class Setor {
         for (StatusAssento status : StatusAssento.values()) {
             contagem.putIfAbsent(status, 0L);
         }
-        return contagem;
+        return Map.copyOf(contagem);
     }
 }
