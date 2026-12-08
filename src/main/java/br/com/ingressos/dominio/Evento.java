@@ -35,4 +35,10 @@ public class Evento {
         }
         return setor;
     }
+
+    public int totalAssentosDisponiveis() {
+        return setores.values().stream()
+                .mapToInt(setor -> setor.assentosDisponiveis().size())
+                .sum();
+    }
 }
